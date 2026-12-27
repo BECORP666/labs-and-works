@@ -436,35 +436,11 @@ def c_array(name: str, values, per_line: int = 8) -> str:
     return "\n".join(lines)
 
 
-def make_arrays_h(clk, dio, tick_us: float) -> str:
-    ram_hex = fmt(expected_ram(TEXT))
-    return f"""/* ============================================================================
+def make_arrays_h(clk, dio) -> str:
+    return f"""/*
  * arrays.h — ЛР3 «РФБС»: TM1638, вывод «{TEXT}»
- * Сгенерировано verify.py; вручную не редактировать.
- *
- * Две основные битовые последовательности (два массива):
- *   clk_seq — уровни линии CLK, dio_seq — уровни линии DIO.
- * Один бит массива = один такт (TICK); первый такт — старший бит (0x80)
- * первого байта. Каждый бит протокола занимает два такта: CLK=0, затем
- * CLK=1; байты передаются LSB-first.
- *
- * STB — служебная линия кадров (активный низкий уровень); в массивы она
- * не входит и формируется в main.c функцией stb_level() по номеру такта:
- *   STB=0: такты 0..15 (кадр 0x40), 18..289 (0xC0 + 16 байт), 292..307 (0x8F);
- *   STB=1: такты 16,17, 290,291, 308..311 (паузы между кадрами и хвост).
- *
- * Протокол (байты LSB-first; DIO запоминается по фронту CLK):
- *   кадр 1: STB=0 [0x40] STB=1
- *   кадр 2: STB=0 [0xC0, 16 байт display RAM] STB=1
- *   кадр 3: STB=0 [0x8F] STB=1
- *
- * 16 байт display RAM (0xC0..0xCF):
- *   {ram_hex}
- *   чётные адреса (0xC0,0xC2,...,0xCE) — сегменты GRID1..GRID8 (a..g,dp);
- *   нечётные адреса (0xC1,0xC3,...,0xCF) — SEG9/SEG10/LED = 0x00.
- *
- * Всего {len(clk)} байт ({len(clk) * 8} тактов) в каждом массиве; такт = {tick_us:g} мкс.
- * ========================================================================== */
+ * Задание: сформировать две битовые последовательности для линий CLK и DIO.
+ */
 #ifndef TM1638_ARRAYS_H
 #define TM1638_ARRAYS_H
 
@@ -635,7 +611,7 @@ def main() -> None:
     # ------------------------------------------------------------------ files
     path = HERE / "arrays.h"
     old = path.read_text(encoding="utf-8") if path.exists() else None
-    new = make_arrays_h(clk, dio, tick_us)
+    new = make_arrays_h(clk, dio)
     path.write_text(new, encoding="utf-8", newline="\n")
     state = "создан" if old is None else ("не изменился" if old == new else "обновлён")
     out()

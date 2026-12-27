@@ -1,18 +1,7 @@
 /*
  * filter.c — медианный фильтр окном 3 для ЛР4.
- *
- * Вход: CSV-файл или stdin. Из каждой строки берётся последнее числовое
- * поле как испорченный отсчёт; строки без чисел (заголовок, комментарии)
- * пропускаются. Края обрабатываются повторением крайнего отсчёта:
- *   x[-1] = x[0],  x[N] = x[N-1]
- *   y[i]  = median(x[i-1], x[i], x[i+1])
- *
- * Выход: CSV (index,corrupted,filtered). По умолчанию в stdout, с ключом
- * -o FILE — в файл. Диагностика пишется в stderr.
- *
- * Сборка: gcc -O2 -Wall -Wextra -std=c11 -o filter.exe filter.c -lm
- * Запуск:  filter.exe data/input.csv -o data/filtered.csv
- *          type data\input.csv | filter.exe -
+ * Задание: отфильтровать испорченные отсчёты синусоиды медианным фильтром
+ * с окном 3.
  */
 #include <stdio.h>
 #include <stdlib.h>
