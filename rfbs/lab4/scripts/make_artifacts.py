@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-ЛР4, вариант 9 — медианный фильтр (окно 3).
+ЛР4 — медианный фильтр (окно 3).
 
 Скрипт берёт результаты C-программ и собирает артефакты отчёта:
     data/input.csv     — index,ideal,corrupted     (gen_sine.exe)
@@ -43,13 +43,12 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 LAB = Path(__file__).resolve().parent.parent
 DATA = LAB / "data"
 
-# --- Параметры варианта 9 ---------------------------------------------------
+# --- Параметры работы --------------------------------------------------------
 N = 100
 AMPLITUDE = 100.0
 OFFSET = 100.0
 NOISE = 10.0
 WINDOW = 3
-VARIANT = 9
 TOL = 1e-6
 
 # --- Палитра ----------------------------------------------------------------
@@ -250,7 +249,7 @@ def add_main_sheet(wb: Workbook, ideal, corrupted, filtered, metrics):
     # --- Заголовок ---
     ws.merge_cells("A1:D1")
     c = ws["A1"]
-    c.value = f"Лабораторная работа №4 — медианный фильтр (вариант {VARIANT})"
+    c.value = "Лабораторная работа №4 — медианный фильтр (окно 3)"
     c.font = Font(name=CALIBRI, size=14, bold=True, color="FFFFFF")
     c.fill = PatternFill("solid", fgColor=NAVY)
     c.alignment = Alignment(horizontal="left", vertical="center", indent=1)
@@ -486,7 +485,7 @@ def add_verification_sheet(wb: Workbook, metrics):
 
     merged(
         1,
-        f"ЛР4, вариант {VARIANT} — параметры, проверка и воспроизводимость",
+        "ЛР4 — параметры, проверка и воспроизводимость",
         Font(name=CALIBRI, size=14, bold=True, color="FFFFFF"),
         fill=NAVY, height=30,
     )
@@ -604,15 +603,15 @@ def build_xlsx(ideal, corrupted, filtered, metrics):
     wb = Workbook()
     add_main_sheet(wb, ideal, corrupted, filtered, metrics)
     add_verification_sheet(wb, metrics)
-    wb.properties.title = f"ЛР4, вариант {VARIANT} — медианный фильтр (окно 3)"
+    wb.properties.title = "ЛР4 — медианный фильтр (окно 3)"
     wb.properties.subject = "Расчётная работа на ПК: медианная фильтрация синусоиды"
-    wb.properties.creator = "ЛР4, вариант 9 (расчёт)"
+    wb.properties.creator = "ЛР4 (расчёт)"
     wb.properties.description = (
         "100 отсчётов; ideal = 100 + 100*sin(2*pi*i/100); ошибка ±10 у нечётных i; "
         "медианный фильтр окном 3 с повтором крайнего отсчёта. "
         "Физическая проверка не проводилась."
     )
-    wb.properties.keywords = "ЛР4; РФБС; медианный фильтр; вариант 9; Python; GCC"
+    wb.properties.keywords = "ЛР4; РФБС; медианный фильтр; Python; GCC"
     out = LAB / "sine_filtered.xlsx"
     wb.save(out)
     return out
@@ -668,7 +667,7 @@ def build_plot(ideal, corrupted, filtered, metrics):
     d.text((sc(104), sc(72)), "Медианная фильтрация синусоиды",
            font=f_title, fill=rgb(NAVY), anchor="ls")
     d.text((sc(106), sc(110)),
-           f"Вариант {VARIANT}  ·  N = 100  ·  A = 100  ·  смещение 100  ·  "
+           "N = 100  ·  A = 100  ·  смещение 100  ·  "
            "ошибка ±10 у нечётных i  ·  окно 3",
            font=f_sub, fill=rgb(MUTED), anchor="ls")
 
@@ -879,7 +878,6 @@ def main():
 
     verification = {
         "lab": "РФБС, лабораторная работа №4",
-        "variant": VARIANT,
         "topic": "Медианный фильтр, окно 3, обработка краёв повторением крайнего отсчёта",
         "work_type": "расчётная работа на ПК; физическая проверка не проводилась",
         "parameters": {

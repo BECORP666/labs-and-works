@@ -1,6 +1,6 @@
 #requires -Version 5.1
 <#
-  Lab 4 (RFBS), variant 9 - median filter (window 3), sine, 100 samples.
+  Lab 4 (RFBS) - median filter (window 3), sine, 100 samples.
 
   Full rebuild:
     1) compile gen_sine.c and filter.c with host-GCC from tools\w64devkit;
