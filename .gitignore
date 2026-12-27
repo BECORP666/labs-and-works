@@ -1,0 +1,14 @@
+# Сборка и временные файлы
+build/
+*.o
+*.elf
+*.hex
+*.map
+*.exe
+*.log
+.tmp/
+__pycache__/
+*.pyc
+.lo_profile*/
+.render/
+.pydeps/
